@@ -9,7 +9,7 @@
   --brand:#F6520A; --brand-deep:#D63E00; --brand-tint:#FFF3ED; --brand-line:#FFD9C7;
   --ink:#191919; --ink-soft:#555; --ink-mute:#8A8A8A;
   --line:#E7E3DF; --bg:#FAF9F7; --card:#FFFFFF;
-  --agency:#3D5A80; --agency-tint:#EEF3F8;
+  --credit:#1B6E8C; --credit-tint:#EBF5F9; --credit-line:#BFDEE9;
   --ok:#1B7F4E; --warn:#C2410C; --danger:#C22030; --danger-tint:#FDF0F1;
 }
 *{margin:0;padding:0;box-sizing:border-box}
@@ -20,14 +20,12 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 input,select{font-family:inherit;font-size:inherit}
 .num{font-variant-numeric:tabular-nums;letter-spacing:-0.01em}
 
-/* ── 헤더 ── */
 header{background:var(--card);border-bottom:1px solid var(--line);padding:14px 20px;
   display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
 header h1{font-size:17px;font-weight:800;letter-spacing:-0.02em}
 header h1 em{font-style:normal;color:var(--brand)}
 header .sub{font-size:12px;color:var(--ink-mute)}
 
-/* ── 탭 ── */
 nav{display:flex;gap:2px;background:var(--card);border-bottom:1px solid var(--line);
   padding:0 20px;overflow-x:auto}
 nav button{padding:11px 16px;font-size:13.5px;font-weight:600;color:var(--ink-mute);
@@ -39,86 +37,102 @@ main{max-width:1240px;margin:0 auto;padding:18px 20px 80px}
 .tabpane{display:none}
 .tabpane.on{display:block}
 
-/* ── 빌더 레이아웃 ── */
-.builder{display:grid;grid-template-columns:1fr 340px;gap:18px;align-items:start}
+.builder{display:grid;grid-template-columns:1fr 350px;gap:18px;align-items:start}
 @media(max-width:960px){.builder{grid-template-columns:1fr}}
 
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
 .card h2{font-size:13px;font-weight:800;letter-spacing:.02em;color:var(--ink-soft);
-  text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  margin-bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h2 .step-no{display:inline-flex;align-items:center;justify-content:center;
+  width:20px;height:20px;border-radius:50%;font-size:11px;font-weight:800;color:#fff}
 .card h2 .spacer{flex:1}
+.card .h-note{font-size:12px;color:var(--ink-mute);margin:-8px 0 12px}
 
-/* 할인 방식 토글 */
-.mode{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px;gap:3px;margin-bottom:14px}
-.mode button{flex:1;padding:8px 4px;border-radius:6px;font-size:13px;font-weight:600;color:var(--ink-mute)}
-.mode button.on{background:var(--card);color:var(--brand);box-shadow:0 1px 3px rgba(0,0,0,.08);font-weight:700}
-.mode-desc{font-size:12px;color:var(--ink-mute);margin:-6px 0 14px}
-
-.slider-row{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.slider-row input[type=range]{flex:1;accent-color:var(--brand)}
-.slider-row .val{font-size:16px;font-weight:800;color:var(--brand);min-width:58px;text-align:right}
-.slider-row input[type=number]{width:64px;padding:5px;border:1px solid var(--line);border-radius:6px;text-align:right}
-
-/* ── 매체 그룹/행 ── */
-.grp{margin-bottom:14px}
-.grp-head{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:7px;
-  font-size:12.5px;font-weight:800;margin-bottom:6px}
-.grp-head.own{background:var(--brand-tint);color:var(--brand-deep)}
-.grp-head.agy{background:var(--agency-tint);color:var(--agency)}
-.grp-head .cnt{font-weight:600;opacity:.75}
-.grp-head .gsum{margin-left:auto;font-weight:700}
-
-.mrow{display:grid;grid-template-columns:minmax(0,1fr) 90px 58px 58px 108px;
-  gap:8px;align-items:center;padding:7px 10px;border-bottom:1px solid #F1EEEA}
-.show-disc .mrow{grid-template-columns:minmax(0,1fr) 90px 58px 58px 70px 108px}
-.mrow:last-child{border-bottom:none}
-.mrow.picked{background:#FFFBF8}
-.mrow .mname{min-width:0}
-.mrow .mname b{font-size:13.5px;font-weight:650;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mrow .mname span{font-size:11.5px;color:var(--ink-mute);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mrow .uprice{font-size:12.5px;color:var(--ink-soft);text-align:right}
-.stp{display:flex;align-items:center;border:1px solid var(--line);border-radius:6px;overflow:hidden;height:30px}
+/* 커밋 상품 행 */
+.crow{display:grid;grid-template-columns:minmax(0,1fr) 64px 92px 118px;
+  gap:8px;align-items:center;padding:9px 10px;border-bottom:1px solid #F1EEEA}
+.crow:last-child{border-bottom:none}
+.crow.picked{background:#FFFBF8}
+.crow .mname{min-width:0}
+.crow .mname b{font-size:13.5px;font-weight:650;display:block}
+.crow .mname span{font-size:11.5px;color:var(--ink-mute)}
+.stp{display:flex;align-items:center;border:1px solid var(--line);border-radius:6px;overflow:hidden;height:32px;background:var(--card)}
 .stp button{width:22px;height:100%;font-size:14px;color:var(--ink-soft);background:var(--bg)}
 .stp input{width:100%;border:none;text-align:center;font-size:13px;font-weight:700;min-width:0}
 .stp input:focus{outline:none}
-.ldisc{display:none}
-.show-disc .ldisc{display:block}
-.ldisc input{width:100%;height:30px;padding:0 6px;border:1px solid var(--line);border-radius:6px;text-align:right;font-size:13px}
-.ldisc.neg input{border-color:var(--danger);color:var(--danger);background:var(--danger-tint)}
-.mrow .lsum{text-align:right}
-.mrow .lsum .g{font-size:13px;font-weight:700}
-.mrow .lsum .d{font-size:11.5px;color:var(--brand)}
-.colhead{display:grid;grid-template-columns:minmax(0,1fr) 90px 58px 58px 108px;gap:8px;
+.crow select{height:32px;border:1px solid var(--line);border-radius:6px;padding:0 4px;font-size:12.5px;font-weight:600;background:var(--card);width:100%}
+.crow .lsum{text-align:right}
+.crow .lsum .g{font-size:13px;font-weight:700}
+.crow .lsum .d{font-size:11.5px;color:var(--brand)}
+.colhead{display:grid;grid-template-columns:minmax(0,1fr) 64px 92px 118px;gap:8px;
   padding:0 10px 6px;font-size:11px;color:var(--ink-mute);font-weight:600}
-.show-disc .colhead{grid-template-columns:minmax(0,1fr) 90px 58px 58px 70px 108px}
 .colhead div{text-align:right}
 .colhead div:first-child{text-align:left}
-.colhead .h-ld{display:none}
-.show-disc .colhead .h-ld{display:block}
+.colhead div:nth-child(2),.colhead div:nth-child(3){text-align:center}
+
+/* 크레딧 게이지 */
+.credit-card{border-color:var(--credit-line)}
+.credit-card h2 .step-no{background:var(--credit)}
+.gauge{background:var(--credit-tint);border:1px solid var(--credit-line);border-radius:8px;padding:10px 12px;margin-bottom:12px}
+.gauge .g-top{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--credit);font-weight:700}
+.gauge .g-top b{font-size:16px}
+.gauge .bar{height:8px;background:#fff;border:1px solid var(--credit-line);border-radius:5px;margin-top:7px;overflow:hidden}
+.gauge .bar i{display:block;height:100%;background:var(--credit);border-radius:5px;transition:width .2s}
+.gauge.over .bar i{background:var(--danger)}
+.gauge.over .g-top{color:var(--danger)}
+.gauge .g-sub{font-size:11.5px;color:var(--ink-mute);margin-top:6px;display:flex;justify-content:space-between}
+
+/* 보너스 매체 행 */
+.brow{display:grid;grid-template-columns:minmax(0,1fr) 64px 64px 112px;
+  gap:8px;align-items:center;padding:9px 10px;border-bottom:1px solid #F1EEEA}
+.brow:last-child{border-bottom:none}
+.brow.picked{background:#F7FBFD}
+.brow .mname b{font-size:13.5px;font-weight:650;display:block}
+.brow .mname span{font-size:11.5px;color:var(--ink-mute)}
+.brow .lsum{text-align:right;font-size:13px;font-weight:700;color:var(--credit)}
+.bcolhead{display:grid;grid-template-columns:minmax(0,1fr) 64px 64px 112px;gap:8px;
+  padding:0 10px 6px;font-size:11px;color:var(--ink-mute);font-weight:600}
+.bcolhead div{text-align:center}
+.bcolhead div:first-child{text-align:left}
+.bcolhead div:last-child{text-align:right}
+
 @media(max-width:640px){
-  .mrow{grid-template-columns:minmax(0,1fr) 54px 50px 92px}
-  .show-disc .mrow{grid-template-columns:minmax(0,1fr) 54px 50px 62px 92px}
-  .colhead{grid-template-columns:minmax(0,1fr) 54px 50px 92px}
-  .show-disc .colhead{grid-template-columns:minmax(0,1fr) 54px 50px 62px 92px}
-  .mrow .uprice,.colhead .h-up{display:none}
+  .crow{grid-template-columns:minmax(0,1fr) 56px 80px 100px}
+  .colhead{grid-template-columns:minmax(0,1fr) 56px 80px 100px}
+  .brow{grid-template-columns:minmax(0,1fr) 56px 56px 96px}
+  .bcolhead{grid-template-columns:minmax(0,1fr) 56px 56px 96px}
 }
 
-/* ── 요약(가격 폭포) ── */
+/* 요약 */
 .summary{position:sticky;top:14px}
-.wf{margin:4px 0 14px}
-.wf .step{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-bottom:1px dashed var(--line)}
+.picklist{margin:2px 0 12px;border:1px solid #F1EEEA;border-radius:8px;overflow:hidden}
+.picklist .pl-head{font-size:11px;font-weight:700;color:var(--ink-mute);background:var(--bg);
+  padding:6px 10px;display:flex;justify-content:space-between}
+.pl-item{display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+  padding:6px 10px;border-top:1px solid #F6F3F0;font-size:12.5px}
+.pl-item.bonus{background:#F7FBFD}
+.pl-item .pl-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.pl-item .pl-name span{color:var(--ink-mute);font-weight:500;font-size:11.5px}
+.pl-item .pl-amt{text-align:right;white-space:nowrap}
+.pl-item .pl-amt .n{font-weight:700}
+.pl-item .pl-amt .o{color:var(--ink-mute);font-size:11px;text-decoration:line-through;margin-right:5px}
+.pl-item.bonus .pl-amt .n{color:var(--credit)}
+
+.wf{margin:4px 0 6px}
+.wf .step{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px dashed var(--line)}
 .wf .step .lab{font-size:12.5px;color:var(--ink-soft);font-weight:600}
 .wf .step .amt{font-size:15px;font-weight:700}
 .wf .step.minus .amt{color:var(--brand)}
+.wf .step.credit .amt{color:var(--credit)}
 .wf .step.final{border-bottom:none;border-top:2px solid var(--ink);margin-top:2px;padding-top:11px}
 .wf .step.final .lab{color:var(--ink);font-size:13.5px;font-weight:800}
 .wf .step.final .amt{font-size:22px;font-weight:800;color:var(--brand-deep)}
 .wf .step .pct{font-size:11.5px;color:var(--ink-mute);margin-left:6px;font-weight:600}
-.wf .net .amt{color:var(--ok)}
-.tierbadge{display:inline-flex;align-items:center;gap:6px;background:var(--brand-tint);
-  border:1px solid var(--brand-line);color:var(--brand-deep);font-size:12px;font-weight:700;
-  padding:4px 10px;border-radius:20px;margin-bottom:10px}
-.tierbadge.none{background:var(--bg);border-color:var(--line);color:var(--ink-mute)}
+.value-box{background:var(--brand-tint);border:1px solid var(--brand-line);border-radius:8px;
+  padding:10px 12px;margin-top:10px}
+.value-box .v-row{display:flex;justify-content:space-between;font-size:12.5px;padding:2px 0;color:var(--ink-soft)}
+.value-box .v-row.hero{font-size:13px;font-weight:800;color:var(--brand-deep);padding-top:5px}
+.value-box .v-row.hero b{font-size:17px}
 .alert{font-size:12px;border-radius:7px;padding:8px 10px;margin-top:8px;line-height:1.45}
 .alert.warn{background:#FFF7ED;color:var(--warn);border:1px solid #FED7AA}
 .alert.danger{background:var(--danger-tint);color:var(--danger);border:1px solid #F5C6CB}
@@ -129,65 +143,58 @@ main{max-width:1240px;margin:0 auto;padding:18px 20px 80px}
 .btn.ghost{border:1px solid var(--line);color:var(--ink-soft);background:var(--card)}
 .btn.ghost:hover{border-color:var(--ink-mute)}
 .btn:focus-visible{outline:2px solid var(--brand-deep);outline-offset:2px}
-.mini{font-size:11.5px;color:var(--ink-mute);margin-top:10px}
-.picklist{margin:2px 0 12px;border:1px solid #F1EEEA;border-radius:8px;overflow:hidden}
-.picklist .pl-head{font-size:11px;font-weight:700;color:var(--ink-mute);background:var(--bg);
-  padding:6px 10px;display:flex;justify-content:space-between}
-.pl-item{display:flex;justify-content:space-between;align-items:baseline;gap:8px;
-  padding:6px 10px;border-top:1px solid #F6F3F0;font-size:12.5px}
-.pl-item .pl-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
-.pl-item .pl-name span{color:var(--ink-mute);font-weight:500;font-size:11.5px}
-.pl-item .pl-amt{text-align:right;white-space:nowrap}
-.pl-item .pl-amt .n{font-weight:700}
-.pl-item .pl-amt .o{color:var(--ink-mute);font-size:11px;text-decoration:line-through;margin-right:5px}
 
-/* ── 할인 구간 테이블 ── */
-table.tiers{width:100%;border-collapse:collapse;font-size:13px}
-table.tiers th{font-size:11.5px;color:var(--ink-mute);font-weight:700;text-align:left;
-  padding:6px 8px;border-bottom:1.5px solid var(--line)}
-table.tiers td{padding:6px 8px;border-bottom:1px solid #F1EEEA;vertical-align:middle}
-table.tiers input{width:100%;padding:6px 7px;border:1px solid var(--line);border-radius:6px;text-align:right}
-table.tiers input.tname{text-align:left;font-weight:700}
-table.tiers .del{color:var(--ink-mute);font-size:15px;padding:4px 6px}
-table.tiers .del:hover{color:var(--danger)}
-.tiers-note{font-size:12px;color:var(--ink-mute);margin-top:10px;line-height:1.6}
-.tier-hit{background:var(--brand-tint)}
+/* 정책 설정 */
+table.pol{width:100%;border-collapse:collapse;font-size:13px}
+table.pol th{font-size:11.5px;color:var(--ink-mute);font-weight:700;text-align:left;padding:6px 8px;border-bottom:1.5px solid var(--line)}
+table.pol td{padding:6px 8px;border-bottom:1px solid #F1EEEA;vertical-align:middle}
+table.pol input{width:100%;padding:6px 7px;border:1px solid var(--line);border-radius:6px;text-align:right}
+table.pol input.l{text-align:left;font-weight:700}
+table.pol .del{color:var(--ink-mute);font-size:15px;padding:4px 6px}
+table.pol .del:hover{color:var(--danger)}
+.pol-note{font-size:12px;color:var(--ink-mute);margin-top:10px;line-height:1.6}
+.tier-hit{background:var(--credit-tint)}
+.mode{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px;gap:3px;margin-bottom:12px;max-width:360px}
+.mode button{flex:1;padding:8px 4px;border-radius:6px;font-size:13px;font-weight:600;color:var(--ink-mute)}
+.mode button.on{background:var(--card);color:var(--credit);box-shadow:0 1px 3px rgba(0,0,0,.08);font-weight:700}
+.ratio-row{display:flex;align-items:center;gap:10px;font-size:13px;margin:6px 0 4px}
+.ratio-row input{width:80px;padding:7px;border:1px solid var(--line);border-radius:6px;text-align:right}
 .judge{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--ink-soft);margin:12px 0 4px;flex-wrap:wrap}
 .judge label{display:flex;align-items:center;gap:5px;cursor:pointer}
-.judge input{accent-color:var(--brand)}
+.judge input{accent-color:var(--credit)}
+.pol-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+@media(max-width:860px){.pol-grid{grid-template-columns:1fr}}
 
-/* ── 시나리오 비교 ── */
-.scn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+/* 시나리오 */
+.scn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
 .scn{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:14px;position:relative}
-.scn h3{font-size:14.5px;font-weight:800;margin-bottom:2px;padding-right:56px}
+.scn h3{font-size:14.5px;font-weight:800;margin-bottom:2px;padding-right:76px}
 .scn .meta{font-size:11.5px;color:var(--ink-mute);margin-bottom:10px}
 .scn .kv{display:flex;justify-content:space-between;font-size:12.5px;padding:5px 0;border-bottom:1px dashed #F1EEEA}
 .scn .kv b{font-weight:700}
 .scn .kv.hero{border-bottom:none;padding-top:8px}
 .scn .kv.hero b{font-size:17px;color:var(--brand-deep)}
 .scn .items{font-size:11.5px;color:var(--ink-soft);margin:8px 0 0;line-height:1.7}
+.scn .items .bn{color:var(--credit)}
 .scn .x{position:absolute;top:10px;right:10px;color:var(--ink-mute);font-size:15px;padding:4px}
 .scn .x:hover{color:var(--danger)}
 .scn .load{position:absolute;top:10px;right:34px;color:var(--brand);font-size:11.5px;font-weight:700;padding:4px}
 .empty{border:1.5px dashed var(--line);border-radius:10px;padding:36px 20px;text-align:center;
   color:var(--ink-mute);font-size:13px;line-height:1.7}
+.toolbar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
 
-/* ── 매체 마스터 편집 ── */
+/* 상품 마스터 */
 table.master{width:100%;border-collapse:collapse;font-size:13px}
 table.master th{font-size:11.5px;color:var(--ink-mute);font-weight:700;text-align:left;padding:6px 8px;border-bottom:1.5px solid var(--line)}
 table.master td{padding:5px 8px;border-bottom:1px solid #F1EEEA}
 table.master input{width:100%;padding:6px 7px;border:1px solid var(--line);border-radius:6px}
 table.master input.r{text-align:right}
-.tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:12px;white-space:nowrap}
-.tag.own{background:var(--brand-tint);color:var(--brand-deep)}
-.tag.agy{background:var(--agency-tint);color:var(--agency)}
 .tbl-wrap{overflow-x:auto}
-.toolbar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:12px;white-space:nowrap}
+.tag.commit{background:var(--brand-tint);color:var(--brand-deep)}
+.tag.bonus{background:var(--credit-tint);color:var(--credit)}
 
-@media print{
-  nav,header .sub,.sum-actions,.toolbar{display:none}
-  body{background:#fff}
-}
+@media print{nav,.sum-actions,.toolbar{display:none}body{background:#fff}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -195,14 +202,14 @@ table.master input.r{text-align:right}
 
 <header>
   <h1>업프론트 패키지 시뮬레이터 <em>’27</em></h1>
-  <span class="sub">비즈솔루션본부 · 매체 마스터 2026-08 기준 · 금액 커밋형</span>
+  <span class="sub">타운보드 커밋 + 크레딧 보너스 구조 · 2026-08 기준</span>
 </header>
 
 <nav>
   <button class="on" data-tab="build" onclick="showTab('build')">패키지 빌더</button>
-  <button data-tab="tiers" onclick="showTab('tiers')">할인 구간 설정</button>
+  <button data-tab="pol" onclick="showTab('pol')">정책 설정</button>
   <button data-tab="scn" onclick="showTab('scn')">시나리오 비교</button>
-  <button data-tab="master" onclick="showTab('master')">매체 마스터</button>
+  <button data-tab="master" onclick="showTab('master')">상품 마스터</button>
 </nav>
 
 <main>
@@ -212,35 +219,26 @@ table.master input.r{text-align:right}
   <div class="builder">
     <div>
       <div class="card" style="margin-bottom:14px">
-        <h2>할인 적용 방식</h2>
-        <div class="mode" role="tablist">
-          <button id="mode-tier" class="on" onclick="setMode('tier')">구간 자동</button>
-          <button id="mode-flat" onclick="setMode('flat')">일괄 수동</button>
-          <button id="mode-each" onclick="setMode('each')">매체별 개별</button>
-        </div>
-        <div class="mode-desc" id="mode-desc">커밋 금액이 속한 할인 구간의 기준 할인율을 자동 적용합니다. 구간표는 [할인 구간 설정] 탭에서 수정하세요.</div>
-        <div class="slider-row" id="flat-ctrl" style="display:none">
-          <input type="range" id="flat-range" min="0" max="50" step="0.5" value="15" oninput="syncFlat(this.value)">
-          <input type="number" id="flat-num" min="0" max="50" step="0.5" value="15" oninput="syncFlat(this.value)">
-          <span class="val" id="flat-val">15.0%</span>
-        </div>
+        <h2><span class="step-no" style="background:var(--brand)">1</span>타운보드 커밋 구성</h2>
+        <div class="h-note">기간에 따라 할인이 자동 적용됩니다: <b id="term-note"></b></div>
+        <div class="colhead"><div>상품</div><div>수량</div><div>기간</div><div>정가 → 커밋액</div></div>
+        <div id="commit-list"></div>
       </div>
 
-      <div class="card" id="media-card">
-        <h2>매체 구성
-          <span class="spacer"></span>
-          <button class="btn ghost" style="padding:5px 10px;font-size:12px" onclick="resetPick()">전체 초기화</button>
-        </h2>
-        <div id="media-list"></div>
+      <div class="card credit-card">
+        <h2><span class="step-no">2</span>크레딧으로 보너스 OOH 선택</h2>
+        <div id="credit-gauge"></div>
+        <div class="bcolhead"><div>매체</div><div>수량</div><div>개월</div><div>크레딧 사용</div></div>
+        <div id="bonus-list"></div>
       </div>
     </div>
 
     <div class="summary">
       <div class="card">
         <h2>패키지 요약</h2>
-        <div id="tier-badge"></div>
         <div id="picklist"></div>
         <div class="wf" id="waterfall"></div>
+        <div id="value-box"></div>
         <div id="alerts"></div>
         <div class="sum-actions">
           <button class="btn primary" onclick="saveScenario()">시나리오로 저장</button>
@@ -251,31 +249,41 @@ table.master input.r{text-align:right}
   </div>
 </section>
 
-<!-- ════════ 탭 2: 할인 구간 설정 ════════ -->
-<section class="tabpane" id="pane-tiers">
-  <div class="card" style="max-width:760px">
-    <h2>커밋 금액 구간별 할인율
-      <span class="spacer"></span>
-      <button class="btn ghost" style="padding:5px 10px;font-size:12px" onclick="addTier()">+ 구간 추가</button>
-    </h2>
-    <div class="tbl-wrap">
-      <table class="tiers">
-        <thead><tr>
-          <th style="width:14%">구간명</th><th style="width:22%">하한(원)</th><th style="width:22%">상한(원)</th>
-          <th style="width:15%">기준 할인율(%)</th><th style="width:15%">최대 할인율(%)</th><th></th>
-        </tr></thead>
-        <tbody id="tier-body"></tbody>
+<!-- ════════ 탭 2: 정책 설정 ════════ -->
+<section class="tabpane" id="pane-pol">
+  <div class="pol-grid">
+    <div class="card">
+      <h2>기간별 할인율</h2>
+      <table class="pol">
+        <thead><tr><th style="width:40%">기간(개월)</th><th style="width:40%">할인율(%)</th><th></th></tr></thead>
+        <tbody id="term-body"></tbody>
       </table>
+      <button class="btn ghost" style="margin-top:10px;padding:6px 12px;font-size:12.5px" onclick="addTerm()">+ 기간 추가</button>
+      <div class="pol-note">· 타운보드 커밋 상품의 기간 선택지와 할인율입니다. 수정 즉시 빌더에 반영됩니다.</div>
     </div>
-    <div class="judge">
-      <b>구간 판정 기준:</b>
-      <label><input type="radio" name="judge" value="net" checked onchange="setJudge('net')">할인 후 금액(커밋액)</label>
-      <label><input type="radio" name="judge" value="gross" onchange="setJudge('gross')">할인 전 정가 합계</label>
-    </div>
-    <div class="tiers-note">
-      · <b>기준 할인율</b>은 구간 자동 모드에서 적용되는 디폴트, <b>최대 할인율</b>은 협상 마지노선입니다(초과 시 경고).<br>
-      · 할인 후 금액 기준 판정 시, 할인 적용 결과가 해당 구간 하한 이상인 가장 높은 구간이 선택됩니다.<br>
-      · 상한을 비우면 무제한 구간으로 처리됩니다. 수정 즉시 빌더에 반영됩니다.
+
+    <div class="card credit-card">
+      <h2>크레딧 지급 규칙 <span style="font-weight:600;color:var(--ink-mute)">(가안 — 수정해서 사용)</span></h2>
+      <div class="mode">
+        <button id="cmode-tier" class="on" onclick="setCreditMode('tier')">구간형</button>
+        <button id="cmode-ratio" onclick="setCreditMode('ratio')">비율형</button>
+      </div>
+      <div id="credit-tier-wrap">
+        <table class="pol">
+          <thead><tr><th style="width:38%">커밋액 하한(원)</th><th style="width:38%">크레딧 지급(원)</th><th></th></tr></thead>
+          <tbody id="credit-body"></tbody>
+        </table>
+        <button class="btn ghost" style="margin-top:10px;padding:6px 12px;font-size:12.5px" onclick="addCreditTier()">+ 구간 추가</button>
+      </div>
+      <div id="credit-ratio-wrap" style="display:none">
+        <div class="ratio-row">커밋액의 <input type="number" id="credit-ratio" min="0" max="50" step="0.5" value="5" onchange="setCreditRatio(this.value)"> % 를 크레딧으로 지급</div>
+      </div>
+      <div class="judge">
+        <b>크레딧 산정 기준:</b>
+        <label><input type="radio" name="cbase" value="net" checked onchange="setCreditBase('net')">할인 후 커밋액</label>
+        <label><input type="radio" name="cbase" value="gross" onchange="setCreditBase('gross')">할인 전 정가</label>
+      </div>
+      <div class="pol-note">· 구간형: 커밋액이 도달한 가장 높은 구간의 크레딧을 지급합니다.<br>· 크레딧으로 보너스 OOH를 정가 기준으로 차감 선택합니다.</div>
     </div>
   </div>
 </section>
@@ -291,67 +299,63 @@ table.master input.r{text-align:right}
   <div id="scn-area"></div>
 </section>
 
-<!-- ════════ 탭 4: 매체 마스터 ════════ -->
+<!-- ════════ 탭 4: 상품 마스터 ════════ -->
 <section class="tabpane" id="pane-master">
   <div class="card">
-    <h2>매체 마스터 (정가·마진 수정 시 즉시 반영)
+    <h2>상품 마스터 (단가 수정 시 즉시 반영)
       <span class="spacer"></span>
-      <button class="btn ghost" style="padding:5px 10px;font-size:12px" onclick="addMedia()">+ 매체 추가</button>
+      <button class="btn ghost" style="padding:5px 10px;font-size:12px" onclick="addMedia('commit')">+ 커밋 상품</button>
+      <button class="btn ghost" style="padding:5px 10px;font-size:12px" onclick="addMedia('bonus')">+ 보너스 매체</button>
     </h2>
     <div class="tbl-wrap">
       <table class="master">
         <thead><tr>
-          <th style="min-width:150px">매체명</th><th style="min-width:150px">상품 구분</th><th>구분</th>
-          <th style="min-width:120px">단위당 월 정가(원)</th><th style="width:90px">마진율(%)</th><th></th>
+          <th style="min-width:180px">상품명</th><th>역할</th>
+          <th style="min-width:130px">단위당 월 정가(원)</th><th></th>
         </tr></thead>
         <tbody id="master-body"></tbody>
       </table>
     </div>
-    <div class="tiers-note" style="margin-top:10px">· 수정 내용은 이 브라우저 세션에서만 유지됩니다. 확정 버전은 파일 소스에 반영해 주세요.</div>
+    <div class="pol-note" style="margin-top:10px">· 수정 내용은 이 브라우저 세션에서만 유지됩니다. 확정 버전은 파일 소스에 반영해 주세요.</div>
   </div>
 </section>
 
 </main>
 <script>
-/* ══════════ 데이터 (매체 마스터 1차 입력본, 2026-08) ══════════ */
-let MEDIA = [
-  {id:1,  name:"CMT",                      prod:"",                              type:"own", price:40000000,  margin:0.80},
-  {id:2,  name:"PMT",                      prod:"",                              type:"own", price:50000000,  margin:0.80},
-  {id:3,  name:"CPMT",                     prod:"",                              type:"own", price:60000000,  margin:0.80},
-  {id:4,  name:"AP (어메이징파르나스)",      prod:"",                              type:"own", price:30000000,  margin:0.80},
-  {id:5,  name:"AP 라이트박스",             prod:"",                              type:"own", price:30000000,  margin:0.80},
-  {id:6,  name:"CW (커브드월 홍대)",         prod:"",                              type:"own", price:15000000,  margin:0.80},
-  {id:7,  name:"T204",                     prod:"",                              type:"own", price:15000000,  margin:0.80},
-  {id:8,  name:"더그랜드",                  prod:"",                              type:"own", price:180000000, margin:0.80},
-  {id:14, name:"타운보드",                  prod:"전국 FULL",                      type:"own", price:200000000, margin:0.80},
-  {id:15, name:"타운보드",                  prod:"전국 HALF",                      type:"own", price:110000000, margin:0.80},
-  {id:16, name:"타운보드",                  prod:"서울 수도권 FULL",               type:"own", price:130000000, margin:0.80},
-  {id:17, name:"타운보드",                  prod:"서울 수도권 HALF",               type:"own", price:70000000,  margin:0.80},
-  {id:18, name:"경기버스",                  prod:"",                              type:"own", price:800000,    margin:0.80},
-  {id:19, name:"미러미디어",                prod:"",                              type:"own", price:35000000,  margin:0.80},
-  {id:20, name:"SEDEC 라이트박스",          prod:"",                              type:"own", price:85000000,  margin:0.50},
-  {id:21, name:"한남대로 프레스티지 아트월",  prod:"",                              type:"own", price:150000000, margin:0.60},
-  {id:22, name:"홍대입구 아트월",            prod:"",                              type:"own", price:40000000,  margin:0.50},
-  {id:9,  name:"KT Square",                prod:"",                              type:"agy", price:120000000, margin:0.15},
-  {id:10, name:"SB타워",                   prod:"",                              type:"agy", price:15000000,  margin:0.15},
-  {id:11, name:"코엑스 XPACE",             prod:"패키지A (빅브릿지·브릿지)",        type:"agy", price:23000000,  margin:0.15},
-  {id:12, name:"코엑스 XPACE",             prod:"패키지B (와이드·스퀘어브릿지)",    type:"agy", price:7000000,   margin:0.15},
-  {id:13, name:"코엑스 XPACE",             prod:"엣지컬럼",                       type:"agy", price:20000000,  margin:0.15},
+/* ══════════ 데이터 ══════════ */
+let COMMIT = [   // 업프론트 커밋 대상 (타운보드)
+  {id:1, name:"타운보드 전국 FULL",       price:200000000},
+  {id:2, name:"타운보드 전국 HALF",       price:110000000},
+  {id:3, name:"타운보드 서울수도권 FULL",  price:130000000},
+  {id:4, name:"타운보드 서울수도권 HALF",  price:70000000},
 ];
-let TIERS = [
-  {name:"Tier 1", lo:300000000,  hi:499999999,  base:10, max:15},
-  {name:"Tier 2", lo:500000000,  hi:999999999,  base:15, max:20},
-  {name:"Tier 3", lo:1000000000, hi:1999999999, base:20, max:28},
-  {name:"Tier 4", lo:2000000000, hi:null,       base:25, max:35},
+let BONUS = [    // 크레딧으로 선택 가능한 보너스 OOH
+  {id:101, name:"CPMT",              price:60000000},
+  {id:102, name:"어메이징파르나스",    price:30000000},
+  {id:103, name:"커브드월 홍대",       price:15000000},
+  {id:104, name:"T204",              price:15000000},
+];
+let TERMS = [    // 기간별 할인율
+  {months:3,  rate:10},
+  {months:6,  rate:15},
+  {months:12, rate:20},
+];
+let CREDIT_TIERS = [   // 가안 — 커밋액 하한 → 크레딧 지급액
+  {lo:300000000,  credit:30000000},
+  {lo:500000000,  credit:60000000},
+  {lo:1000000000, credit:150000000},
+  {lo:1500000000, credit:250000000},
+  {lo:2000000000, credit:400000000},
 ];
 
 /* 상태 */
-let pick = {};            // id -> {qty, months, disc(개별 %)}
-let mode = 'tier';        // tier | flat | each
-let flatRate = 15;
-let judge = 'net';        // net(할인 후) | gross(정가)
+let cpick = {};          // 커밋: id -> {qty, months}
+let bpick = {};          // 보너스: id -> {qty, months}
+let creditMode = 'tier'; // tier | ratio
+let creditRatio = 5;
+let creditBase = 'net';  // net(할인 후) | gross(정가)
 let scenarios = [];
-let nextMediaId = 100;
+let nextId = 200;
 
 /* ══════════ 유틸 ══════════ */
 const fmtWon = n => Math.round(n).toLocaleString('ko-KR');
@@ -364,181 +368,175 @@ function fmtEok(n){
 }
 const pct = n => (Math.round(n*10)/10)+'%';
 const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const label = m => m.prod ? m.name+' · '+m.prod : m.name;
+const termRate = m => { const t=TERMS.find(t=>t.months===m); return t?t.rate:0; };
 
 /* ══════════ 계산 코어 ══════════ */
 function calc(){
-  const items = [];
-  for(const m of MEDIA){
-    const p = pick[m.id];
+  // 1) 타운보드 커밋
+  const commits = [];
+  for(const c of COMMIT){
+    const p = cpick[c.id];
     if(!p || p.qty<=0) continue;
-    const gross = m.price * p.qty * p.months;
-    items.push({m, qty:p.qty, months:p.months, gross, disc:(p.disc??0)});
+    const gross = c.price * p.qty * p.months;
+    const rate = termRate(p.months);
+    commits.push({m:c, qty:p.qty, months:p.months, rate, gross, net:gross*(1-rate/100)});
   }
-  const grossSum = items.reduce((s,i)=>s+i.gross,0);
+  const grossSum = commits.reduce((s,i)=>s+i.gross,0);
+  const netSum   = commits.reduce((s,i)=>s+i.net,0);
+  const discountAmt = grossSum - netSum;
+  const effRate = grossSum>0 ? discountAmt/grossSum*100 : 0;
 
-  let tier=null, applied=0, itemNets=[];
-  if(mode==='each'){
-    itemNets = items.map(i=>({...i, rate:i.disc, net:i.gross*(1-i.disc/100)}));
-    const netSum = itemNets.reduce((s,i)=>s+i.net,0);
-    applied = grossSum>0 ? (1-netSum/grossSum)*100 : 0;
-    tier = findTier(judge==='net'?netSum:grossSum);
-  } else if(mode==='flat'){
-    applied = flatRate;
-    itemNets = items.map(i=>({...i, rate:flatRate, net:i.gross*(1-flatRate/100)}));
-    const netSum = itemNets.reduce((s,i)=>s+i.net,0);
-    tier = findTier(judge==='net'?netSum:grossSum);
-  } else { // tier 자동
-    tier = pickTierAuto(grossSum);
-    applied = tier ? tier.base : 0;
-    itemNets = items.map(i=>({...i, rate:applied, net:i.gross*(1-applied/100)}));
-  }
-  const netSum = itemNets.reduce((s,i)=>s+i.net,0);
-  const profit = itemNets.reduce((s,i)=>s+i.net - i.gross*(1-i.m.margin),0); // 순매출 = 판매가 - 원가(정가×(1-마진))
-  const profitSimple = itemNets.reduce((s,i)=>s+i.net*i.m.margin,0);          // 보수적: 판매가×마진
-  return {items:itemNets, grossSum, netSum, applied, tier, profit, profitSimple,
-          discountAmt:grossSum-netSum};
-}
-function findTier(amount){
-  let hit=null;
-  for(const t of TIERS){
-    const hi = t.hi==null?Infinity:t.hi;
-    if(amount>=t.lo && amount<=hi){ hit=t; break; }
-  }
-  return hit;
-}
-function pickTierAuto(gross){
-  if(gross<=0) return null;
-  if(judge==='gross') return findTier(gross);
-  // 할인 후 금액 기준: 높은 구간부터, 그 구간 할인 적용 결과가 하한 이상이면 채택
-  const sorted=[...TIERS].sort((a,b)=>b.lo-a.lo);
-  for(const t of sorted){
-    const net = gross*(1-t.base/100);
-    if(net>=t.lo) return t;
-  }
-  return null;
-}
-
-/* ══════════ 렌더: 매체 리스트 ══════════ */
-function renderMedia(){
-  const wrap = document.getElementById('media-list');
-  const groups = [
-    {key:'own', title:'자사매체', cls:'own'},
-    {key:'agy', title:'영업대행', cls:'agy'},
-  ];
-  const showDisc = mode==='each';
-  document.getElementById('media-card').classList.toggle('show-disc', showDisc);
-  let html = `<div class="colhead"><div>매체</div><div class="h-up">월 단가</div><div>수량</div><div>개월</div><div class="h-ld">할인%</div><div>정가 → 제안가</div></div>`;
-  for(const g of groups){
-    const list = MEDIA.filter(m=>m.type===g.key);
-    if(!list.length) continue;
-    const gSum = list.reduce((s,m)=>{const p=pick[m.id];return s+(p&&p.qty>0?m.price*p.qty*p.months:0)},0);
-    html += `<div class="grp"><div class="grp-head ${g.cls}">${g.title}
-      <span class="cnt">${list.length}</span>
-      <span class="gsum num">${gSum>0?fmtEok(gSum):''}</span></div>`;
-    for(const m of list){
-      const p = pick[m.id]||{qty:0,months:12,disc:0};
-      const gross = m.price*p.qty*p.months;
-      const rate = mode==='each'?(p.disc||0):(mode==='flat'?flatRate:(calcCache?.applied||0));
-      const net = gross*(1-rate/100);
-      const negRisk = mode==='each' && (p.disc||0) > m.margin*100;
-      html += `<div class="mrow ${p.qty>0?'picked':''}">
-        <div class="mname"><b>${esc(label(m))}</b><span class="num">월 ${fmtWon(m.price)}원 · 마진 ${Math.round(m.margin*100)}%</span></div>
-        <div class="uprice num">${fmtEok(m.price)}</div>
-        <div class="stp">
-          <button onclick="bump(${m.id},-1)" aria-label="수량 감소">−</button>
-          <input class="num" type="number" min="0" value="${p.qty}" onchange="setQty(${m.id},this.value)">
-          <button onclick="bump(${m.id},1)" aria-label="수량 증가">+</button>
-        </div>
-        <div class="stp">
-          <input class="num" type="number" min="1" max="24" value="${p.months}" onchange="setMonths(${m.id},this.value)">
-        </div>
-        <div class="ldisc ${negRisk?'neg':''}" title="${negRisk?'할인율이 마진율을 초과 — 역마진':''}">
-          <input class="num" type="number" min="0" max="90" step="0.5" value="${p.disc||0}" onchange="setDisc(${m.id},this.value)">
-        </div>
-        <div class="lsum">
-          ${p.qty>0?`<div class="g num">${fmtEok(gross)}</div><div class="d num">→ ${fmtEok(net)}</div>`:'<div class="g" style="color:#C9C4BE">—</div>'}
-        </div>
-      </div>`;
+  // 2) 크레딧 지급
+  const base = creditBase==='net' ? netSum : grossSum;
+  let credit=0, creditTier=null;
+  if(base>0){
+    if(creditMode==='ratio'){ credit = base*creditRatio/100; }
+    else{
+      const sorted=[...CREDIT_TIERS].sort((a,b)=>b.lo-a.lo);
+      for(const t of sorted){ if(base>=t.lo){ credit=t.credit; creditTier=t; break; } }
     }
-    html += `</div>`;
   }
-  wrap.innerHTML = html;
+
+  // 3) 보너스 사용
+  const bonuses = [];
+  for(const b of BONUS){
+    const p = bpick[b.id];
+    if(!p || p.qty<=0) continue;
+    bonuses.push({m:b, qty:p.qty, months:p.months, cost:b.price*p.qty*p.months});
+  }
+  const creditUsed = bonuses.reduce((s,i)=>s+i.cost,0);
+  const creditLeft = credit - creditUsed;
+
+  // 4) 실질 가치
+  const totalValue = grossSum + creditUsed;              // 제공 가치(정가 기준)
+  const realRate = totalValue>0 ? (1 - netSum/totalValue)*100 : 0;   // 실질 할인율
+
+  return {commits, bonuses, grossSum, netSum, discountAmt, effRate,
+          credit, creditTier, creditUsed, creditLeft, totalValue, realRate};
+}
+
+/* ══════════ 렌더: 커밋/보너스 리스트 ══════════ */
+function renderLists(){
+  const r = calcCache;
+  // 기간 안내
+  document.getElementById('term-note').textContent =
+    TERMS.slice().sort((a,b)=>a.months-b.months).map(t=>`${t.months}개월 ${t.rate}%`).join(' · ');
+
+  // 커밋 리스트
+  const cl = document.getElementById('commit-list');
+  cl.innerHTML = COMMIT.map(c=>{
+    const p = cpick[c.id]||{qty:0,months:12};
+    const gross = c.price*p.qty*p.months;
+    const rate = termRate(p.months);
+    const net = gross*(1-rate/100);
+    const opts = TERMS.slice().sort((a,b)=>a.months-b.months)
+      .map(t=>`<option value="${t.months}" ${t.months===p.months?'selected':''}>${t.months}개월 (−${t.rate}%)</option>`).join('');
+    return `<div class="crow ${p.qty>0?'picked':''}">
+      <div class="mname"><b>${esc(c.name)}</b><span class="num">월 ${fmtWon(c.price)}원</span></div>
+      <div class="stp">
+        <button onclick="cBump(${c.id},-1)" aria-label="수량 감소">−</button>
+        <input class="num" type="number" min="0" value="${p.qty}" onchange="cQty(${c.id},this.value)">
+        <button onclick="cBump(${c.id},1)" aria-label="수량 증가">+</button>
+      </div>
+      <select onchange="cMonths(${c.id},this.value)">${opts}</select>
+      <div class="lsum">${p.qty>0
+        ?`<div class="g num">${fmtEok(gross)}</div><div class="d num">→ ${fmtEok(net)}</div>`
+        :'<div class="g" style="color:#C9C4BE">—</div>'}</div>
+    </div>`;
+  }).join('');
+
+  // 크레딧 게이지
+  const g = document.getElementById('credit-gauge');
+  const over = r.creditLeft < -0.5;
+  const usedPct = r.credit>0 ? Math.min(100, r.creditUsed/r.credit*100) : (r.creditUsed>0?100:0);
+  const ruleTxt = creditMode==='ratio'
+    ? `커밋액의 ${creditRatio}%`
+    : (r.creditTier ? `${fmtEok(r.creditTier.lo)} 이상 구간` : '지급 구간 미달');
+  g.innerHTML = `<div class="gauge ${over?'over':''}">
+    <div class="g-top"><span>크레딧 ${over?'초과 사용':'잔여'}</span><b class="num">${fmtEok(Math.abs(r.creditLeft))}${over?' 초과':''}</b></div>
+    <div class="bar"><i style="width:${usedPct}%"></i></div>
+    <div class="g-sub"><span>지급 ${fmtEok(r.credit)} <span style="opacity:.7">(${ruleTxt})</span></span><span class="num">사용 ${fmtEok(r.creditUsed)}</span></div>
+  </div>`;
+
+  // 보너스 리스트
+  const bl = document.getElementById('bonus-list');
+  bl.innerHTML = BONUS.map(b=>{
+    const p = bpick[b.id]||{qty:0,months:1};
+    const cost = b.price*p.qty*p.months;
+    return `<div class="brow ${p.qty>0?'picked':''}">
+      <div class="mname"><b>${esc(b.name)}</b><span class="num">월 ${fmtWon(b.price)}원</span></div>
+      <div class="stp">
+        <button onclick="bBump(${b.id},-1)" aria-label="수량 감소">−</button>
+        <input class="num" type="number" min="0" value="${p.qty}" onchange="bQty(${b.id},this.value)">
+        <button onclick="bBump(${b.id},1)" aria-label="수량 증가">+</button>
+      </div>
+      <div class="stp"><input class="num" type="number" min="1" max="12" value="${p.months}" onchange="bMonths(${b.id},this.value)"></div>
+      <div class="lsum num">${p.qty>0?fmtEok(cost):'<span style="color:#C9C4BE;font-weight:400">—</span>'}</div>
+    </div>`;
+  }).join('');
 }
 
 /* ══════════ 렌더: 요약 ══════════ */
 let calcCache=null;
 function renderSummary(){
   const r = calc(); calcCache=r;
-  const badge = document.getElementById('tier-badge');
-  if(r.grossSum<=0){
-    badge.innerHTML = `<span class="tierbadge none">매체를 선택하면 계산됩니다</span>`;
-  } else if(r.tier){
-    const over = r.applied > r.tier.max + 1e-9;
-    badge.innerHTML = `<span class="tierbadge">${esc(r.tier.name)} · 기준 ${r.tier.base}% / 최대 ${r.tier.max}%</span>`;
-  } else {
-    badge.innerHTML = `<span class="tierbadge none">해당 커밋 구간 없음 (최소 구간 미달)</span>`;
-  }
-  const eff = r.grossSum>0 ? r.applied : 0;
-  const marginPct = r.netSum>0 ? r.profitSimple/r.netSum*100 : 0;
-  document.getElementById('waterfall').innerHTML = `
-    <div class="step"><span class="lab">정가 합계</span><span class="amt num">${fmtEok(r.grossSum)}</span></div>
-    <div class="step minus"><span class="lab">할인<span class="pct">적용 ${pct(eff)}</span></span><span class="amt num">− ${fmtEok(r.discountAmt)}</span></div>
-    <div class="step final"><span class="lab">제안가 (커밋액)</span><span class="amt num">${fmtEok(r.netSum)}</span></div>
-    <div class="step net"><span class="lab">예상 순매출<span class="pct">제안가의 ${pct(marginPct)}</span></span><span class="amt num">${fmtEok(r.profitSimple)}</span></div>`;
 
-  const alerts=[];
-  if(r.tier && r.applied > r.tier.max + 1e-9)
-    alerts.push(`<div class="alert danger">적용 할인율 ${pct(r.applied)}이 ${esc(r.tier.name)} 최대 할인율 ${r.tier.max}%를 초과합니다.</div>`);
-  const negs = r.items.filter(i=>i.rate > i.m.margin*100);
-  if(negs.length)
-    alerts.push(`<div class="alert danger">역마진 위험: ${negs.map(i=>esc(label(i.m))).join(', ')} — 할인율이 마진율을 초과합니다.</div>`);
-  const agyShare = r.netSum>0 ? r.items.filter(i=>i.m.type==='agy').reduce((s,i)=>s+i.net,0)/r.netSum*100 : 0;
-  if(agyShare>=40)
-    alerts.push(`<div class="alert warn">영업대행 매체 비중이 ${pct(agyShare)}입니다. 커밋액 대비 순매출 기여가 낮아질 수 있습니다.</div>`);
-  document.getElementById('alerts').innerHTML = alerts.join('');
-
+  // 구성 내역
   const pl = document.getElementById('picklist');
-  if(!r.items.length){ pl.innerHTML=''; }
+  if(!r.commits.length && !r.bonuses.length){ pl.innerHTML=''; }
   else{
     pl.innerHTML = `<div class="picklist">
-      <div class="pl-head"><span>구성 내역 · ${r.items.length}개 매체</span><span>정가 → 제안가</span></div>
-      ${r.items.map(i=>`<div class="pl-item">
-        <div class="pl-name">${esc(label(i.m))} <span>×${i.qty} · ${i.months}개월${i.rate>0?` · −${(Math.round(i.rate*10)/10)}%`:''}</span></div>
-        <div class="pl-amt num">${i.rate>0?`<span class="o">${fmtEok(i.gross)}</span>`:''}<span class="n">${fmtEok(i.net)}</span></div>
+      <div class="pl-head"><span>구성 내역</span><span>정가 → 커밋액</span></div>
+      ${r.commits.map(i=>`<div class="pl-item">
+        <div class="pl-name">${esc(i.m.name)} <span>×${i.qty} · ${i.months}개월 · −${i.rate}%</span></div>
+        <div class="pl-amt num"><span class="o">${fmtEok(i.gross)}</span><span class="n">${fmtEok(i.net)}</span></div>
+      </div>`).join('')}
+      ${r.bonuses.map(i=>`<div class="pl-item bonus">
+        <div class="pl-name">🎁 ${esc(i.m.name)} <span>×${i.qty} · ${i.months}개월</span></div>
+        <div class="pl-amt num"><span class="n">크레딧 ${fmtEok(i.cost)}</span></div>
       </div>`).join('')}
     </div>`;
   }
+
+  // 가격 폭포
+  document.getElementById('waterfall').innerHTML = `
+    <div class="step"><span class="lab">타운보드 정가 합계</span><span class="amt num">${fmtEok(r.grossSum)}</span></div>
+    <div class="step minus"><span class="lab">기간 할인<span class="pct">평균 ${pct(r.effRate)}</span></span><span class="amt num">− ${fmtEok(r.discountAmt)}</span></div>
+    <div class="step credit"><span class="lab">크레딧 지급</span><span class="amt num">+ ${fmtEok(r.credit)}</span></div>
+    <div class="step credit"><span class="lab">크레딧 사용<span class="pct">잔여 ${fmtEok(Math.max(0,r.creditLeft))}</span></span><span class="amt num">− ${fmtEok(r.creditUsed)}</span></div>
+    <div class="step final"><span class="lab">제안가 (커밋액)</span><span class="amt num">${fmtEok(r.netSum)}</span></div>`;
+
+  // 실질 가치 박스
+  const vb = document.getElementById('value-box');
+  vb.innerHTML = r.grossSum>0 ? `<div class="value-box">
+    <div class="v-row"><span>총 제공 가치 (정가 기준)</span><span class="num"><b>${fmtEok(r.totalValue)}</b></span></div>
+    <div class="v-row"><span style="font-size:11.5px;color:var(--ink-mute)">타운보드 ${fmtEok(r.grossSum)} + 보너스 ${fmtEok(r.creditUsed)}</span><span></span></div>
+    <div class="v-row hero"><span>실질 할인율</span><b class="num">${pct(r.realRate)}</b></div>
+  </div>` : '';
+
+  // 경고
+  const alerts=[];
+  if(r.creditLeft < -0.5)
+    alerts.push(`<div class="alert danger">크레딧을 ${fmtEok(-r.creditLeft)} 초과 사용했습니다. 보너스 구성을 줄이거나 커밋을 늘려주세요.</div>`);
+  else if(r.credit>0 && r.creditLeft > r.credit*0.5 && r.creditUsed>0)
+    alerts.push(`<div class="alert warn">크레딧이 ${fmtEok(r.creditLeft)} 남아 있습니다. 보너스 매체를 더 담을 수 있습니다.</div>`);
+  if(r.grossSum>0 && r.credit===0 && creditMode==='tier'){
+    const minTier = CREDIT_TIERS.length?Math.min(...CREDIT_TIERS.map(t=>t.lo)):0;
+    if(minTier>0) alerts.push(`<div class="alert warn">커밋액이 최소 크레딧 구간(${fmtEok(minTier)}) 미달입니다.</div>`);
+  }
+  document.getElementById('alerts').innerHTML = alerts.join('');
 }
 
 /* ══════════ 인터랙션 ══════════ */
-function ensure(id){ if(!pick[id]) pick[id]={qty:0,months:12,disc:0}; return pick[id]; }
-function bump(id,d){ const p=ensure(id); p.qty=Math.max(0,p.qty+d); refresh(); }
-function setQty(id,v){ ensure(id).qty=Math.max(0,parseInt(v)||0); refresh(); }
-function setMonths(id,v){ ensure(id).months=Math.min(24,Math.max(1,parseInt(v)||12)); refresh(); }
-function setDisc(id,v){ ensure(id).disc=Math.min(90,Math.max(0,parseFloat(v)||0)); refresh(); }
-function resetPick(){ pick={}; refresh(); }
-function setMode(m){
-  mode=m;
-  for(const k of ['tier','flat','each'])
-    document.getElementById('mode-'+k).classList.toggle('on',k===m);
-  document.getElementById('flat-ctrl').style.display = m==='flat'?'flex':'none';
-  document.getElementById('mode-desc').textContent = {
-    tier:'커밋 금액이 속한 할인 구간의 기준 할인율을 자동 적용합니다. 구간표는 [할인 구간 설정] 탭에서 수정하세요.',
-    flat:'슬라이더로 전체 매체에 동일 할인율을 적용합니다. 구간 최대 할인율 초과 시 경고가 표시됩니다.',
-    each:'매체별로 할인율을 다르게 입력합니다. 마진율보다 큰 할인은 역마진으로 표시됩니다.'
-  }[m];
-  refresh();
-}
-function syncFlat(v){
-  flatRate=Math.min(50,Math.max(0,parseFloat(v)||0));
-  document.getElementById('flat-range').value=flatRate;
-  document.getElementById('flat-num').value=flatRate;
-  document.getElementById('flat-val').textContent=pct(flatRate);
-  refresh();
-}
-function setJudge(j){ judge=j; refresh(); }
-function refresh(){ renderSummary(); renderMedia(); renderTiers(); }
+function cEnsure(id){ if(!cpick[id]) cpick[id]={qty:0,months:12}; return cpick[id]; }
+function bEnsure(id){ if(!bpick[id]) bpick[id]={qty:0,months:1}; return bpick[id]; }
+function cBump(id,d){ const p=cEnsure(id); p.qty=Math.max(0,p.qty+d); refresh(); }
+function cQty(id,v){ cEnsure(id).qty=Math.max(0,parseInt(v)||0); refresh(); }
+function cMonths(id,v){ cEnsure(id).months=parseInt(v)||12; refresh(); }
+function bBump(id,d){ const p=bEnsure(id); p.qty=Math.max(0,p.qty+d); refresh(); }
+function bQty(id,v){ bEnsure(id).qty=Math.max(0,parseInt(v)||0); refresh(); }
+function bMonths(id,v){ bEnsure(id).months=Math.min(12,Math.max(1,parseInt(v)||1)); refresh(); }
+function refresh(){ renderSummary(); renderLists(); renderPolicy(); }
 function showTab(t){
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
   document.querySelectorAll('.tabpane').forEach(p=>p.classList.remove('on'));
@@ -546,51 +544,80 @@ function showTab(t){
   if(t==='scn') renderScenarios();
   if(t==='master') renderMaster();
 }
-/* ══════════ 할인 구간 편집 ══════════ */
-function renderTiers(){
-  const body=document.getElementById('tier-body');
-  const hitName = calcCache?.tier?.name;
-  body.innerHTML = TIERS.map((t,i)=>`
-    <tr class="${t.name===hitName?'tier-hit':''}">
-      <td><input class="tname" value="${esc(t.name)}" onchange="updTier(${i},'name',this.value)"></td>
-      <td><input class="num" type="text" value="${fmtWon(t.lo)}" onchange="updTier(${i},'lo',this.value)"></td>
-      <td><input class="num" type="text" value="${t.hi==null?'':fmtWon(t.hi)}" placeholder="무제한" onchange="updTier(${i},'hi',this.value)"></td>
-      <td><input class="num" type="number" step="0.5" min="0" max="90" value="${t.base}" onchange="updTier(${i},'base',this.value)"></td>
-      <td><input class="num" type="number" step="0.5" min="0" max="90" value="${t.max}" onchange="updTier(${i},'max',this.value)"></td>
-      <td><button class="del" onclick="delTier(${i})" aria-label="구간 삭제">×</button></td>
-    </tr>`).join('');
+
+/* ══════════ 정책 설정 ══════════ */
+function renderPolicy(){
+  // 기간별 할인율
+  document.getElementById('term-body').innerHTML = TERMS.slice().sort((a,b)=>a.months-b.months).map((t,i)=>{
+    const idx = TERMS.indexOf(t);
+    return `<tr>
+      <td><input class="num" type="number" min="1" max="36" value="${t.months}" onchange="updTerm(${idx},'months',this.value)"></td>
+      <td><input class="num" type="number" min="0" max="90" step="0.5" value="${t.rate}" onchange="updTerm(${idx},'rate',this.value)"></td>
+      <td><button class="del" onclick="delTerm(${idx})" aria-label="기간 삭제">×</button></td>
+    </tr>`;}).join('');
+  // 크레딧 구간
+  const hit = calcCache?.creditTier;
+  document.getElementById('credit-body').innerHTML = CREDIT_TIERS.slice().sort((a,b)=>a.lo-b.lo).map(t=>{
+    const idx = CREDIT_TIERS.indexOf(t);
+    return `<tr class="${hit===t?'tier-hit':''}">
+      <td><input class="num" type="text" value="${fmtWon(t.lo)}" onchange="updCreditTier(${idx},'lo',this.value)"></td>
+      <td><input class="num" type="text" value="${fmtWon(t.credit)}" onchange="updCreditTier(${idx},'credit',this.value)"></td>
+      <td><button class="del" onclick="delCreditTier(${idx})" aria-label="구간 삭제">×</button></td>
+    </tr>`;}).join('');
 }
-function updTier(i,k,v){
-  const t=TIERS[i];
-  if(k==='name') t.name=v.trim()||('Tier '+(i+1));
-  else if(k==='lo') t.lo=Math.max(0,parseInt(String(v).replace(/[^0-9]/g,''))||0);
-  else if(k==='hi'){ const n=String(v).replace(/[^0-9]/g,''); t.hi=n===''?null:parseInt(n); }
-  else t[k]=Math.min(90,Math.max(0,parseFloat(v)||0));
-  TIERS.sort((a,b)=>a.lo-b.lo);
+function updTerm(i,k,v){
+  const t=TERMS[i];
+  if(k==='months') t.months=Math.min(36,Math.max(1,parseInt(v)||t.months));
+  else t.rate=Math.min(90,Math.max(0,parseFloat(v)||0));
+  for(const id in cpick){ if(!TERMS.find(x=>x.months===cpick[id].months)) cpick[id].months=TERMS[0].months; }
   refresh();
 }
-function addTier(){
-  const last=TIERS[TIERS.length-1];
-  TIERS.push({name:'Tier '+(TIERS.length+1), lo:last?(last.hi??last.lo*2):100000000, hi:null, base:10, max:15});
+function addTerm(){ TERMS.push({months:9, rate:17}); refresh(); }
+function delTerm(i){
+  if(TERMS.length<=1){ alert('최소 1개 기간이 필요합니다.'); return; }
+  TERMS.splice(i,1);
+  for(const id in cpick){ if(!TERMS.find(x=>x.months===cpick[id].months)) cpick[id].months=TERMS[0].months; }
   refresh();
 }
-function delTier(i){ TIERS.splice(i,1); refresh(); }
+function updCreditTier(i,k,v){
+  CREDIT_TIERS[i][k]=Math.max(0,parseInt(String(v).replace(/[^0-9]/g,''))||0);
+  refresh();
+}
+function addCreditTier(){
+  const last=[...CREDIT_TIERS].sort((a,b)=>a.lo-b.lo).pop();
+  CREDIT_TIERS.push({lo:last?last.lo*1.5:300000000, credit:last?last.credit*1.5:30000000});
+  refresh();
+}
+function delCreditTier(i){ CREDIT_TIERS.splice(i,1); refresh(); }
+function setCreditMode(m){
+  creditMode=m;
+  document.getElementById('cmode-tier').classList.toggle('on',m==='tier');
+  document.getElementById('cmode-ratio').classList.toggle('on',m==='ratio');
+  document.getElementById('credit-tier-wrap').style.display = m==='tier'?'block':'none';
+  document.getElementById('credit-ratio-wrap').style.display = m==='ratio'?'block':'none';
+  refresh();
+}
+function setCreditRatio(v){ creditRatio=Math.min(50,Math.max(0,parseFloat(v)||0)); refresh(); }
+function setCreditBase(b){ creditBase=b; refresh(); }
 
 /* ══════════ 시나리오 ══════════ */
 function saveScenario(){
   const r=calcCache||calc();
-  if(r.grossSum<=0){ alert('먼저 매체를 구성해 주세요.'); return; }
+  if(r.grossSum<=0){ alert('먼저 타운보드 커밋을 구성해 주세요.'); return; }
   const name=prompt('시나리오 이름', '패키지 '+String.fromCharCode(65+scenarios.length));
   if(name===null) return;
   scenarios.push({
     name:name.trim()||('패키지 '+(scenarios.length+1)),
     at:new Date().toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}),
-    mode, flatRate, judge,
-    pick:JSON.parse(JSON.stringify(pick)),
-    tiers:JSON.parse(JSON.stringify(TIERS)),
-    snap:{gross:r.grossSum, net:r.netSum, applied:r.applied, profit:r.profitSimple,
-          tier:r.tier?r.tier.name:'-',
-          items:r.items.map(i=>({label:label(i.m), qty:i.qty, months:i.months, rate:i.rate, net:i.net}))}
+    creditMode, creditRatio, creditBase,
+    cpick:JSON.parse(JSON.stringify(cpick)),
+    bpick:JSON.parse(JSON.stringify(bpick)),
+    terms:JSON.parse(JSON.stringify(TERMS)),
+    creditTiers:JSON.parse(JSON.stringify(CREDIT_TIERS)),
+    snap:{gross:r.grossSum, net:r.netSum, effRate:r.effRate, credit:r.credit,
+          creditUsed:r.creditUsed, totalValue:r.totalValue, realRate:r.realRate,
+          commits:r.commits.map(i=>({label:i.m.name, qty:i.qty, months:i.months, rate:i.rate})),
+          bonuses:r.bonuses.map(i=>({label:i.m.name, qty:i.qty, months:i.months, cost:i.cost}))}
   });
   showTab('scn');
 }
@@ -605,39 +632,44 @@ function renderScenarios(){
       <button class="load" onclick="loadScenario(${i})">불러오기</button>
       <button class="x" onclick="delScenario(${i})" aria-label="삭제">×</button>
       <h3>${esc(s.name)}</h3>
-      <div class="meta">${s.at} · ${{tier:'구간 자동',flat:'일괄 수동',each:'매체별 개별'}[s.mode]} · ${esc(s.snap.tier)}</div>
-      <div class="kv"><span>정가 합계</span><b class="num">${fmtEok(s.snap.gross)}</b></div>
-      <div class="kv"><span>적용 할인율</span><b class="num">${pct(s.snap.applied)}</b></div>
-      <div class="kv"><span>예상 순매출</span><b class="num" style="color:var(--ok)">${fmtEok(s.snap.profit)}</b></div>
+      <div class="meta">${s.at} · 크레딧 ${s.creditMode==='ratio'?s.creditRatio+'%':'구간형'}</div>
+      <div class="kv"><span>타운보드 정가</span><b class="num">${fmtEok(s.snap.gross)}</b></div>
+      <div class="kv"><span>기간 할인</span><b class="num">${pct(s.snap.effRate)}</b></div>
+      <div class="kv"><span>크레딧 (지급/사용)</span><b class="num">${fmtEok(s.snap.credit)} / ${fmtEok(s.snap.creditUsed)}</b></div>
+      <div class="kv"><span>총 제공 가치 · 실질 할인</span><b class="num">${fmtEok(s.snap.totalValue)} · ${pct(s.snap.realRate)}</b></div>
       <div class="kv hero"><span>제안가 (커밋액)</span><b class="num">${fmtEok(s.snap.net)}</b></div>
-      <div class="items">${s.snap.items.map(it=>`${esc(it.label)} ×${it.qty} · ${it.months}개월 (${pct(it.rate)})`).join('<br>')}</div>
+      <div class="items">${
+        s.snap.commits.map(it=>`${esc(it.label)} ×${it.qty} · ${it.months}개월 (−${it.rate}%)`).join('<br>')
+        + (s.snap.bonuses.length?'<br>'+s.snap.bonuses.map(it=>`<span class="bn">🎁 ${esc(it.label)} ×${it.qty} · ${it.months}개월</span>`).join('<br>'):'')
+      }</div>
     </div>`).join('')+`</div>`;
 }
 function loadScenario(i){
   const s=scenarios[i];
-  mode=s.mode; flatRate=s.flatRate; judge=s.judge;
-  pick=JSON.parse(JSON.stringify(s.pick));
-  TIERS=JSON.parse(JSON.stringify(s.tiers));
-  document.querySelector(`input[name=judge][value=${judge}]`).checked=true;
-  document.getElementById('flat-range').value=flatRate;
-  document.getElementById('flat-num').value=flatRate;
-  document.getElementById('flat-val').textContent=pct(flatRate);
-  setMode(mode);
+  creditMode=s.creditMode; creditRatio=s.creditRatio; creditBase=s.creditBase;
+  cpick=JSON.parse(JSON.stringify(s.cpick));
+  bpick=JSON.parse(JSON.stringify(s.bpick));
+  TERMS=JSON.parse(JSON.stringify(s.terms));
+  CREDIT_TIERS=JSON.parse(JSON.stringify(s.creditTiers));
+  document.querySelector(`input[name=cbase][value=${creditBase}]`).checked=true;
+  document.getElementById('credit-ratio').value=creditRatio;
+  setCreditMode(creditMode);
   showTab('build');
 }
 function delScenario(i){ if(confirm(`'${scenarios[i].name}' 시나리오를 삭제할까요?`)){ scenarios.splice(i,1); renderScenarios(); } }
 
 function copySummary(){
   const r=calcCache||calc();
-  if(r.grossSum<=0){ alert('먼저 매체를 구성해 주세요.'); return; }
+  if(r.grossSum<=0){ alert('먼저 타운보드 커밋을 구성해 주세요.'); return; }
   const lines=[
     `[업프론트 패키지 제안 (안)]`,
-    `· 구성: ${r.items.map(i=>`${label(i.m)} ×${i.qty} (${i.months}개월)`).join(' / ')}`,
-    `· 정가 합계: ${fmtWon(r.grossSum)}원 (${fmtEok(r.grossSum)})`,
-    `· 적용 할인율: ${pct(r.applied)}${r.tier?` (${r.tier.name})`:''}`,
-    `· 제안가(커밋액): ${fmtWon(r.netSum)}원 (${fmtEok(r.netSum)})`,
-    `· 예상 순매출: ${fmtWon(r.profitSimple)}원 (${fmtEok(r.profitSimple)})`
-  ].join('\n');
+    `· 커밋 구성: ${r.commits.map(i=>`${i.m.name} ×${i.qty} (${i.months}개월, −${i.rate}%)`).join(' / ')}`,
+    `· 타운보드 정가: ${fmtWon(r.grossSum)}원 (${fmtEok(r.grossSum)})`,
+    `· 커밋액(제안가): ${fmtWon(r.netSum)}원 (${fmtEok(r.netSum)})`,
+    `· 크레딧: ${fmtWon(r.credit)}원 지급 / ${fmtWon(r.creditUsed)}원 사용`,
+    r.bonuses.length?`· 보너스: ${r.bonuses.map(i=>`${i.m.name} ×${i.qty} (${i.months}개월)`).join(' / ')}`:null,
+    `· 총 제공 가치: ${fmtWon(r.totalValue)}원 (정가 기준) → 실질 할인율 ${pct(r.realRate)}`
+  ].filter(Boolean).join('\n');
   navigator.clipboard.writeText(lines).then(
     ()=>alert('요약이 복사되었습니다.'),
     ()=>prompt('아래 내용을 복사하세요', lines));
@@ -645,7 +677,8 @@ function copySummary(){
 
 /* ══════════ 내보내기 / 불러오기 ══════════ */
 function exportJSON(){
-  const blob=new Blob([JSON.stringify({v:1, exportedAt:new Date().toISOString(), media:MEDIA, tiers:TIERS, scenarios},null,2)],{type:'application/json'});
+  const blob=new Blob([JSON.stringify({v:2, exportedAt:new Date().toISOString(),
+    commit:COMMIT, bonus:BONUS, terms:TERMS, creditTiers:CREDIT_TIERS, scenarios},null,2)],{type:'application/json'});
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);
   a.download='업프론트_시나리오_'+new Date().toISOString().slice(0,10)+'.json';
@@ -656,8 +689,10 @@ function importJSON(input){
   const rd=new FileReader();
   rd.onload=()=>{ try{
     const d=JSON.parse(rd.result);
-    if(d.media) MEDIA=d.media;
-    if(d.tiers) TIERS=d.tiers;
+    if(d.commit) COMMIT=d.commit;
+    if(d.bonus) BONUS=d.bonus;
+    if(d.terms) TERMS=d.terms;
+    if(d.creditTiers) CREDIT_TIERS=d.creditTiers;
     if(d.scenarios) scenarios=d.scenarios;
     refresh(); renderScenarios(); alert('불러오기 완료: 시나리오 '+scenarios.length+'개');
   }catch(e){ alert('파일을 읽지 못했습니다: '+e.message); } };
@@ -665,11 +700,12 @@ function importJSON(input){
 }
 function exportCSV(){
   if(!scenarios.length){ alert('저장된 시나리오가 없습니다.'); return; }
-  const rows=[['시나리오','저장시각','할인방식','구간','정가합계(원)','적용할인율(%)','제안가(원)','예상순매출(원)','구성']];
+  const rows=[['시나리오','저장시각','타운보드정가(원)','기간할인율(%)','커밋액(원)','크레딧지급(원)','크레딧사용(원)','총제공가치(원)','실질할인율(%)','커밋구성','보너스구성']];
   for(const s of scenarios){
-    rows.push([s.name, s.at, {tier:'구간자동',flat:'일괄수동',each:'매체별개별'}[s.mode], s.snap.tier,
-      Math.round(s.snap.gross), s.snap.applied.toFixed(1), Math.round(s.snap.net), Math.round(s.snap.profit),
-      s.snap.items.map(it=>`${it.label}x${it.qty}(${it.months}M/${it.rate}%)`).join(' | ')]);
+    rows.push([s.name, s.at, Math.round(s.snap.gross), s.snap.effRate.toFixed(1), Math.round(s.snap.net),
+      Math.round(s.snap.credit), Math.round(s.snap.creditUsed), Math.round(s.snap.totalValue), s.snap.realRate.toFixed(1),
+      s.snap.commits.map(it=>`${it.label}x${it.qty}(${it.months}M/-${it.rate}%)`).join(' | '),
+      s.snap.bonuses.map(it=>`${it.label}x${it.qty}(${it.months}M)`).join(' | ')]);
   }
   const csv='\uFEFF'+rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
   const a=document.createElement('a');
@@ -678,44 +714,41 @@ function exportCSV(){
   a.click(); URL.revokeObjectURL(a.href);
 }
 
-/* ══════════ 매체 마스터 편집 ══════════ */
+/* ══════════ 상품 마스터 ══════════ */
 function renderMaster(){
-  const body=document.getElementById('master-body');
-  body.innerHTML=MEDIA.map((m,i)=>`
+  const rows=[];
+  COMMIT.forEach((m,i)=>rows.push({m, role:'commit', i}));
+  BONUS.forEach((m,i)=>rows.push({m, role:'bonus', i}));
+  document.getElementById('master-body').innerHTML = rows.map(r=>`
     <tr>
-      <td><input value="${esc(m.name)}" onchange="updMedia(${i},'name',this.value)"></td>
-      <td><input value="${esc(m.prod)}" onchange="updMedia(${i},'prod',this.value)" placeholder="—"></td>
-      <td>
-        <select onchange="updMedia(${i},'type',this.value)">
-          <option value="own" ${m.type==='own'?'selected':''}>자사매체</option>
-          <option value="agy" ${m.type==='agy'?'selected':''}>영업대행</option>
-        </select>
-      </td>
-      <td><input class="r num" type="text" value="${fmtWon(m.price)}" onchange="updMedia(${i},'price',this.value)"></td>
-      <td><input class="r num" type="number" min="0" max="100" value="${Math.round(m.margin*100)}" onchange="updMedia(${i},'margin',this.value)"></td>
-      <td><button class="del" onclick="delMedia(${i})" aria-label="매체 삭제" style="color:var(--ink-mute);font-size:15px">×</button></td>
+      <td><input value="${esc(r.m.name)}" onchange="updMedia('${r.role}',${r.i},'name',this.value)"></td>
+      <td><span class="tag ${r.role}">${r.role==='commit'?'커밋 상품':'보너스 매체'}</span></td>
+      <td><input class="r num" type="text" value="${fmtWon(r.m.price)}" onchange="updMedia('${r.role}',${r.i},'price',this.value)"></td>
+      <td><button class="del" onclick="delMedia('${r.role}',${r.i})" aria-label="삭제" style="color:var(--ink-mute);font-size:15px">×</button></td>
     </tr>`).join('');
 }
-function updMedia(i,k,v){
-  const m=MEDIA[i];
-  if(k==='name') m.name=v.trim()||m.name;
-  else if(k==='prod') m.prod=v.trim();
-  else if(k==='type') m.type=v;
-  else if(k==='price') m.price=Math.max(0,parseInt(String(v).replace(/[^0-9]/g,''))||0);
-  else if(k==='margin') m.margin=Math.min(1,Math.max(0,(parseFloat(v)||0)/100));
+function updMedia(role,i,k,v){
+  const arr = role==='commit'?COMMIT:BONUS;
+  if(k==='name') arr[i].name=v.trim()||arr[i].name;
+  else arr[i].price=Math.max(0,parseInt(String(v).replace(/[^0-9]/g,''))||0);
   refresh(); renderMaster();
 }
-function addMedia(){
-  MEDIA.push({id:nextMediaId++, name:'신규 매체', prod:'', type:'own', price:10000000, margin:0.8});
+function addMedia(role){
+  const arr = role==='commit'?COMMIT:BONUS;
+  arr.push({id:nextId++, name:role==='commit'?'신규 커밋 상품':'신규 보너스 매체', price:10000000});
   renderMaster(); refresh();
 }
-function delMedia(i){
-  const m=MEDIA[i];
-  if(confirm(`'${label(m)}' 매체를 삭제할까요?`)){ delete pick[m.id]; MEDIA.splice(i,1); renderMaster(); refresh(); }
+function delMedia(role,i){
+  const arr = role==='commit'?COMMIT:BONUS;
+  const m=arr[i];
+  if(confirm(`'${m.name}' 항목을 삭제할까요?`)){
+    if(role==='commit') delete cpick[m.id]; else delete bpick[m.id];
+    arr.splice(i,1); renderMaster(); refresh();
+  }
 }
 
 /* ══════════ 초기화 ══════════ */
-refresh();
+renderSummary(); renderLists(); renderPolicy();
 </script>
 </body>
 </html>
